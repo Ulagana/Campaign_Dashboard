@@ -1,24 +1,32 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import './index.css';
+import Sidebar from './components/Sidebar';
+import Topbar from './components/Topbar';
+import DashboardContent from './components/DashboardContent';
+import AdvanceCampaign from './components/AdvanceCampaign';
+import AllCampaignsList from './components/AllCampaignsList';
+import CampaignDashboard from './components/CampaignDashboard';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      <div className="app-container">
+        <Sidebar />
+        <div className="main-content">
+          <Topbar />
+          <div style={{ flex: 1, overflowY: 'auto', backgroundColor: 'var(--bg-color)' }}>
+             <Routes>
+               <Route path="/" element={<Navigate to="/dashboard" replace />} />
+               <Route path="/dashboard" element={<DashboardContent />} />
+               <Route path="/campaigns" element={<AllCampaignsList />} />
+               <Route path="/advance-campaign" element={<AdvanceCampaign />} />
+               <Route path="/campaign-detail" element={<CampaignDashboard />} />
+             </Routes>
+          </div>
+        </div>
+      </div>
+    </BrowserRouter>
   );
 }
 
